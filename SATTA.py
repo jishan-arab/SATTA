@@ -1,3 +1,8 @@
+
+# want to make 2 var system for loan one which will be used amount(-ve)
+# and other to be paid amount (+ve about with intres )
+
+
 import random
 
 def print_bord(slot,size,result):
@@ -5,9 +10,12 @@ def print_bord(slot,size,result):
     x = 0
     while x < size:
        ranNum = random.randint(0,2)
-       print(slot[ranNum])
+       print(slot[ranNum],end=" ")
+       if x != size -1:
+           print("|",end=' ')
        result.append(slot[ranNum]) 
        x += 1  
+    print()   
     print("*********")    
     
  
@@ -22,11 +30,9 @@ def check_win(result,size):
   return True
   
 def balancecheck(balance,bet,won):
-    if won:
-        print("add balane")
+    if won:   
         balance += int(bet)
-    else:
-        print("remoe balane")
+    else:   
         balance -= int(bet)    
     
     return balance
@@ -34,24 +40,30 @@ def balancecheck(balance,bet,won):
   
 def betInput(bet,balance):
    while True: 
-    bet = input("amount to bet: ")
-    if bet.isdigit() and int(bet) <= balance:
+    bet = input("amount to bet: ") 
+    if bet == '0':
+        print("CHUT YEA SAM JA ??")         
+    elif (bet.isdigit() and (int(bet) <=balance)): 
         return bet
         break 
     elif not bet.isdigit():
-        print("number only")     
+        print("number only")
     else:
-        print("okat may ray love-day")        
+        print("okat may ray love-day")  
+        print(f"!!bet below {balance}")      
     
 result = [] 
 balance = 100
 slot = [1,2,3]
 lenSlot = len(slot)
 
+underLoan = False
+loanAmount = 0
+
 bet = ' '
 bet = betInput(bet,balance)
 
-underLoan = False
+
 
 while True:
     result=[]
@@ -65,28 +77,31 @@ while True:
     else:
         print("you dont won pussy luck")
         
-     
-        
+    # add intrest every round
+    if underLoan:
+      pass 
+  
+       
     balance = balancecheck(balance,bet,won)
-    
-    print(f"current balance {balance}")
-    
-    if balance <= 0:
+    print(f"{{current balance {balance}}}")
+     
+    # not unser loan 
+    if balance <= 0 and not(underLoan):
         print("you are bankcrupt(CHUD GAYE GURU !!!)")
-        user = input("LOAN ?") 
+        user = input("LOAN ?")
         if user.lower() == "yes":
+            print("\033c", end="")
             print("muhay hay hay")
-            print("+100$ with just 69% of intrest rate")
+            print("+100$ with just 69% of bet intrest rate every turn")
+            loanAmount = 100
             balance = 100
+            print(f"{{current LOAN {loanAmount}$}}")
+            print(f"{{current balance : {balance}$}}")
             underLoan = True
-        elif user.lower() == "no":
+        else:
             print("FUCK OFF !!!!!!!!!!!!!!")
             break           
    
-    
     bet = betInput(bet,balance)
-
-
-
-
-    
+    if bet:
+        print("\033c", end="")
